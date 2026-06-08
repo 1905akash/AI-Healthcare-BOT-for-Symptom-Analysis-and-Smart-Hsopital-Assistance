@@ -1,0 +1,57 @@
+from tkinter import messagebox, ttk
+
+def open_booking_popup(hospital_name="City General Hospital"):
+    # Create the pop-up window
+    top = Toplevel(base)
+    top.title("Book Appointment")
+    top.geometry("400x550")
+    top.configure(bg="#F9FAFB") # Light modern background
+    top.resizable(False, False)
+
+    # Header Card
+    header = Frame(top, bg="#111827", height=80)
+    header.pack(fill=X)
+    Label(header, text="Confirm Appointment", font=("Verdana", 14, "bold"), 
+          bg="#111827", fg="white").pack(pady=20)
+
+    # Content Container (The "Card")
+    card = Frame(top, bg="white", padx=20, pady=20, highlightthickness=1, highlightbackground="#E5E7EB")
+    card.place(relx=0.5, rely=0.55, width=340, height=380, anchor=CENTER)
+
+    # Hospital Name Label
+    Label(card, text=f"Hospital: {hospital_name}", font=("Verdana", 10, "bold"), 
+          bg="white", fg="#111827").pack(anchor=W, pady=(0, 15))
+
+    # Form Fields
+    def create_field(parent, label_text):
+        Label(parent, text=label_text, font=("Verdana", 9), bg="white", fg="#4B5563").pack(anchor=W)
+        entry = Entry(parent, font=("Verdana", 10), bg="#F3F4F6", relief=FLAT)
+        entry.pack(fill=X, pady=(2, 10), ipady=5)
+        return entry
+
+    name_entry = create_field(card, "Full Name")
+    phone_entry = create_field(card, "Phone Number")
+
+    # Time Slot Dropdown (Smart hospital logic)
+    Label(card, text="Preferred Time Slot", font=("Verdana", 9), bg="white", fg="#4B5563").pack(anchor=W)
+    slots = ["09:00 AM", "10:30 AM", "01:00 PM", "03:30 PM", "05:00 PM"]
+    slot_cb = ttk.Combobox(card, values=slots, state="readonly", font=("Verdana", 10))
+    slot_cb.set("Select a slot")
+    slot_cb.pack(fill=X, pady=(2, 20))
+
+    # Submit Button - Styled to match your 'Check Symptoms' button
+    def submit_booking():
+        if not name_entry.get() or not phone_entry.get() or slot_cb.get() == "Select a slot":
+            messagebox.showwarning("Incomplete", "Please fill all fields to book.")
+            return
+        
+        # Success Logic
+        messagebox.showinfo("Success", f"Appointment confirmed for {name_entry.get()}\n"
+                                     f"Time: {slot_cb.get()}\n"
+                                     f"Token ID: HEAL-4829")
+        top.destroy()
+
+    btn = Button(card, text="Confirm Booking", command=submit_booking,
+                 bg="#1E90FF", fg="white", font=("Verdana", 10, "bold"),
+                 activebackground="#1C86EE", relief=FLAT, cursor="hand2")
+    btn.pack(fill=X, pady=10, ipady=8)
